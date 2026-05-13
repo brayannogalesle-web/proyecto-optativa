@@ -1,0 +1,213 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #fbfffc;
+}
+
+/* LOGIN */
+.login-container {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-box {
+    background: white;
+    padding: 30px;
+    width: 350px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    text-align: center;
+}
+
+.login-box h1 {
+    margin-bottom: 20px;
+    font-size: 22px;
+}
+
+.login-box input {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+}
+
+.login-box button {
+    width: 100%;
+    padding: 10px;
+    background: #0bd50e;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+/* DASHBOARD */
+.dashboard {
+    display: none;
+}
+
+header {
+    background: #1f2937;
+    color: white;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.top-info {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+aside {
+    width: 220px;
+    height: calc(100vh - 60px);
+    background: #374151;
+    color: white;
+    position: fixed;
+    padding-top: 20px;
+}
+
+aside ul {
+    list-style: none;
+}
+
+aside li {
+    padding: 15px;
+    cursor: pointer;
+}
+
+aside li:hover {
+    background: #4b5563;
+}
+
+main {
+    margin-left: 220px;
+    padding: 20px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin: 20px 0;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 5px rgba(0,0,0,0.2);
+}
+
+.grafica,
+.recientes,
+.reportes-box,
+.detalle-ticket,
+.formulario {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+.barra {
+    margin: 10px 0;
+    padding: 10px;
+    color: white;
+    border-radius: 5px;
+}
+
+.abierta {
+    background: red;
+    width: 40%;
+}
+
+.proceso {
+    background: orange;
+    width: 60%;
+}
+
+.cerrado {
+    background: green;
+    width: 80%;
+}
+
+.acciones {
+    display: flex;
+    justify-content: space-between;
+    margin: 20px 0;
+}
+
+button {
+    padding: 10px 15px;
+    border: none;
+    background: #2563eb;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+input,
+select,
+textarea {
+    padding: 10px;
+    margin: 10px 0;
+    width: 100%;
+}
+
+textarea {
+    height: 100px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+table th,
+table td {
+    border: 1px solid #ccc;
+    padding: 10px;
+    text-align: center;
+}
+
+.oculto {
+    display: none;
+}
+
+.reporte-card {
+    background: #e5e7eb;
+    padding: 20px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+}
+
+@media(max-width: 900px) {
+
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    aside {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+
+    main {
+        margin-left: 0;
+    }
+}

@@ -1,0 +1,236 @@
+html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Inventario & Tickets FET</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+    <!-- LOGIN -->
+    <div class="login-container" id="loginContainer">
+        <div class="login-box">
+            <h1>SISTEMA DE INVENTARIO & TICKETS FET</h1>
+
+            <input type="text" placeholder="Usuario" id="usuario">
+            <input type="password" placeholder="Contraseña" id="password">
+
+            <button onclick="iniciarSesion()">INICIAR SESIÓN</button>
+
+            <p>¿Olvidaste tu contraseña?</p>
+        </div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div class="dashboard" id="dashboard">
+
+        <!-- TOPBAR -->
+        <header>
+            <div class="logo">INVENTARIO</div>
+            <div class="top-info">
+                <span>Usuario</span>
+                <span>🔔</span>
+                <button onclick="cerrarSesion()">Salir</button>
+            </div>
+        </header>
+
+        <!-- SIDEBAR -->
+        <aside>
+            <ul>
+                <li onclick="mostrarSeccion('inicio')">Dashboard</li>
+                <li onclick="mostrarSeccion('inventario')">Inventario</li>
+                <li onclick="mostrarSeccion('tickets')">Tickets</li>
+                <li onclick="mostrarSeccion('reportes')">Reportes</li>
+                <li>Configuración</li>
+            </ul>
+        </aside>
+
+        <!-- CONTENIDO -->
+        <main>
+
+            <!-- DASHBOARD -->
+            <section id="inicio" class="seccion">
+                <h2>Dashboard</h2>
+
+                <div class="cards">
+                    <div class="card">Activos: 124</div>
+                    <div class="card">Tickets abiertos: 9</div>
+                    <div class="card">Tickets cerrados: 52</div>
+                    <div class="card">En proceso: 4</div>
+                </div>
+
+                <div class="grafica">
+                    <h3>Gráfica: Tickets por estado</h3>
+                    <div class="barra abierta">Abiertos</div>
+                    <div class="barra proceso">En Proceso</div>
+                    <div class="barra cerrado">Cerrados</div>
+                </div>
+
+                <div class="recientes">
+                    <h3>Últimos Tickets</h3>
+                    <ul>
+                        <li>#102 - No enciende PC</li>
+                        <li>#103 - Error software</li>
+                        <li>#104 - Problema de red</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- INVENTARIO -->
+            <section id="inventario" class="seccion oculto">
+                <h2>Inventario</h2>
+
+                <div class="acciones">
+                    <button onclick="mostrarFormulario()">Nuevo Activo +</button>
+                    <input type="text" placeholder="Buscar">
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>Categoría</th>
+                            <th>Estado</th>
+                            <th>Ubicación</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaInventario">
+                        <tr>
+                            <td>01</td>
+                            <td>Laptop Dell</td>
+                            <td>Portátiles</td>
+                            <td>Activo</td>
+                            <td>Oficina</td>
+                            <td>
+                                <button>Editar</button>
+                                <button onclick="eliminarFila(this)">Eliminar</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- FORMULARIO -->
+                <div class="formulario oculto" id="formularioActivo">
+                    <h3>Nuevo Activo</h3>
+
+                    <input type="text" id="nombreActivo" placeholder="Nombre">
+
+                    <select id="categoriaActivo">
+                        <option>PC</option>
+                        <option>Periférico</option>
+                        <option>Red</option>
+                        <option>Otros</option>
+                    </select>
+
+                    <select id="estadoActivo">
+                        <option>Activo</option>
+                        <option>Dañado</option>
+                        <option>Mantenimiento</option>
+                    </select>
+
+                    <input type="text" id="ubicacionActivo" placeholder="Ubicación">
+
+                    <button onclick="guardarActivo()">Guardar</button>
+                    <button onclick="ocultarFormulario()">Cancelar</button>
+                </div>
+            </section>
+
+            <!-- TICKETS -->
+            <section id="tickets" class="seccion oculto">
+                <h2>Tickets</h2>
+
+                <div class="acciones">
+                    <button>Crear Ticket +</button>
+
+                    <select>
+                        <option>Todos</option>
+                        <option>Abiertos</option>
+                    </select>
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Solicitante</th>
+                            <th>Descripción</th>
+                            <th>Estado</th>
+                            <th>Fecha</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>102</td>
+                            <td>Juan Pérez</td>
+                            <td>No enciende PC</td>
+                            <td>Abierto</td>
+                            <td>05/06</td>
+                            <td><button onclick="verTicket()">Ver</button></td>
+                        </tr>
+
+                        <tr>
+                            <td>103</td>
+                            <td>Ana Ruiz</td>
+                            <td>Error software</td>
+                            <td>En Proceso</td>
+                            <td>05/06</td>
+                            <td><button onclick="verTicket()">Ver</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- DETALLE TICKET -->
+                <div class="detalle-ticket oculto" id="detalleTicket">
+                    <h3>Ticket #103</h3>
+
+                    <p>Estado actual: EN PROCESO</p>
+
+                    <select>
+                        <option>Abierto</option>
+                        <option>En Proceso</option>
+                        <option>Cerrado</option>
+                    </select>
+
+                    <h4>Comentarios</h4>
+
+                    <ul>
+                        <li>Técnico: Revisada alimentación</li>
+                        <li>Usuario: Reporta falla al encender</li>
+                    </ul>
+
+                    <textarea placeholder="Agregar comentario"></textarea>
+
+                    <button>Guardar comentario</button>
+                </div>
+            </section>
+
+            <!-- REPORTES -->
+            <section id="reportes" class="seccion oculto">
+                <h2>Reportes</h2>
+
+                <div class="reportes-box">
+                    <div class="reporte-card">
+                        <h3>Tickets por estado</h3>
+                    </div>
+
+                    <div class="reporte-card">
+                        <h3>Inventario por categoría</h3>
+                    </div>
+
+                    <button>Descargar reporte PDF</button>
+                </div>
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="index.js"></script>
+</body>
+</html>
